@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "q=2、q=8 及其他素数幂没有对应的 q 量词。K 的阶至少为 4³=64。",
+      "clause": "base-four",
+      "conclusion": "Lean 的基数条件和四次幂给出了题面 q=4 的专门化。He 的定理 4 也在同一 q 上成立。",
+      "definitions": "4=2² 是底域的阶。K 的阶是 4^e=2^(2e)，K 具有唯一的四元子域，x↦x⁴ 是固定该子域的 Frobenius 自同构。",
+      "dependencies": "有限域阶为特征的幂，子域按扩张次数的因子存在且唯一。目标公式中的 4 也是 S_j 及外层幂的底数。",
+      "hypotheses": "域实例、有限类型实例及 4^e 的基数等式共同确定有限域背景。有效的 e≥3 使四元子域存在，特征二由域阶推出。",
+      "nonvacuity": "e=3 时 K 可取 64 元域，其内有四元子域，x↦x⁴ 迭代三次得到恒等映射。",
+      "quantifiers": "原题通过命题 3.6 固定 q=4。Target 的全称量词只绑定域及次数，两个数值 4 分别直接用于域阶及多项式幂。",
+      "scope_and_credit": "q=4 见原文命题 3.6 和第 3.7 题的 F_{4^e}，与 He 定理 4 的专门化一致。https://arxiv.org/pdf/2606.01037v1#page=8 https://zenodo.org/records/24669699/files/Trace%20fibers%20and%20exact%20permutation%20criteria%20for%20exponent%20families.pdf#page=8",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "自然数 0、1、2 使严格前件为假。e=3 的 e−2 为 1，外层幂为 4。e=5 的 e−2 为 3，外层幂为 64。",
+      "clause": "degree-range",
+      "conclusion": "目标对每个有效次数给出同一双向判据。He 的 e≥2 覆盖全部所需次数，额外的 e=2 分支在目标之外。",
+      "definitions": "每个整数 e>2 有唯一自然数代表，保序。有效次数上，Lean 的自然数 e−2 与原文整数差一致。",
+      "dependencies": "自然数严格序及减法给出参数边界，有限域存在性给每个可取 e 提供实例。",
+      "hypotheses": "e≥3 为唯一次数门槛，e 无上界。允许合数、素数、奇数、偶数以及三的倍数。",
+      "nonvacuity": "e=3 的 64 元域和 e=5 的 1024 元域均存在。前者有碰撞，后者给出双射。",
+      "quantifiers": "e 在 K 及其结构实例之后全称绑定，并对同一个 e 施加严格不等式和域阶等式。与先固定 e 再量化同阶域等价。",
+      "scope_and_credit": "第 3.7 题承接命题 3.6 的 e>2。He 在第 6.1 节明确另考察 e=2。https://arxiv.org/pdf/2606.01037v1#page=8 https://zenodo.org/records/24669699/files/Trace%20fibers%20and%20exact%20permutation%20criteria%20for%20exponent%20families.pdf#page=8",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "有穷域但基数不同的实例使第二前件为假。无限域无法提供有效的 Fintype 实例。一元结构无法成为这里的域。",
+      "clause": "finite-field",
+      "conclusion": "同阶域之间的同构保持零、一、加法、乘法、自然数幂及有限和，从而把两个域上的求值映射共轭。双射性及碰撞均随之传递。有限底集也可移到基数相同的 Fin 类型，故 Lean 固定的 Type 层级足以表达原题的模型无关量化。",
+      "definitions": "Field K 指域结构，Fintype K 提供有限枚举，Fintype.card K 是元素个数。同阶有穷域在域同构下唯一，目标多项式的系数由 0 和 1 产生。",
+      "dependencies": "有限域存在和同阶唯一性，域同构对多项式运算与求值的保留，以及 Fintype.card 的同构不变性。",
+      "hypotheses": "基数须恰等于 4^e。四元子域由基数确定，无需选择子域嵌入。自然数 e 另须严格大于二。",
+      "nonvacuity": "每个有效 e 都可取二元域的 2e 次扩张，基数为 4^e。复算的七次和十一次证书均可由域同构转移到所有同阶 K。",
+      "quantifiers": "对任意 K、任意其 Field 与 Fintype 实例、任意 e，在两个前件同时满足时检验后件。任取一个模型的 F_{4^e}，结论可经域同构推广到同阶的每个 K。",
+      "scope_and_credit": "原文的 F_{4^e} 及 He 的 L=F_{4^e} 均按有穷域的通常同构意义使用。https://arxiv.org/pdf/2606.01037v1#page=8 https://zenodo.org/records/24669699/files/Trace%20fibers%20and%20exact%20permutation%20criteria%20for%20exponent%20families.pdf#page=8",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "e=3 时 n=269。e=5 时 n=1+192+4096=4289。e=2 的指数仍有定义，属于 He 的扩展范围。",
+      "clause": "exponent-family",
+      "conclusion": "根幂和在次数 0–5 中只有第三次幂和为 1，其余为 0。三次项系数给出 S_{e−2}(x)S_3(x)^(4^(e−2))。由 S_{e−2}(x)=S_e(x)+S_2(x)^(4^(e−2)) 得到冻结的两项。对应关系成立于 K 的每个 x。",
+      "definitions": "原文式 (1.1) 用 Σ_{λ∈F_q}(u+λ)^n=g_{n,q}(u^q−u) 定义 g。q=4 时减法等于加法。设 u⁴+u=x，则 u^(4^j)=u+S_j(x)。代入同一 n 得 u(u+S_{e−2}(x))³(u+S_{e+1}(x))。",
+      "dependencies": "定义恒等式、特征二下的 Frobenius 与根幂和。令 U⁴+U+x 为根多项式，Newton 恒等式给前三个正次数幂和 0、0、1，根方程给第四、五次均为 0。常数幂和是域中的 4=0。",
+      "hypotheses": "q=4 且 e>2。对每个 x∈K，在代数闭包中可选 u⁴+u=x 的根。根为 u 加四元子域的各元素。",
+      "nonvacuity": "e=5 时 S_{e−2}=S_3，得到 S_3(x)^65。由 gcd(65,1023)=1 及 S_3 在 1024 元域上的可逆性，获得实际置换。",
+      "quantifiers": "每个允许的 e 决定唯一 n。n 在原题充当 g 的索引，Lean 直接按 e 定义求值代表式。",
+      "scope_and_credit": "原指数见命题 3.6，且为 He 定理 4 的同一指数族。README 以域上的求值陈述置换，足以用该代表式承接原题。https://arxiv.org/pdf/2606.01037v1#page=1 https://arxiv.org/pdf/2606.01037v1#page=8 https://zenodo.org/records/24669699/files/Trace%20fibers%20and%20exact%20permutation%20criteria%20for%20exponent%20families.pdf#page=8",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "j=0 时 Finset.range 为空，和为零。j=1 的指数为 4⁰=1，故和为 X。j=e 时指数列表到 4^(e−1)。",
+      "clause": "quartic-sum",
+      "conclusion": "每个次数对应原文第 2 节的 q=4 线性化和。S_e(x)=Tr_{K/F₄}(x)，S_2(x)=x+x⁴，S_3(x)=x+x⁴+x¹⁶。",
+      "definitions": "Finset.range j 恰含 j 个自然数，从 0 到 j−1。多项式不定元是 Polynomial.X。指数 4^i 与四次 Frobenius 迭代相符。",
+      "dependencies": "Mathlib 的有限和、自然数幂与多项式求值逐项相容。有限域的 Frobenius 共轭定义迹。",
+      "hypotheses": "定义所需类型实例为 Field K。将 S_e(x) 读作到四元子域的迹时使用 |K|=4^e。",
+      "nonvacuity": "j=2、3 直接展开分别有两项、三项。三次扩张中 j=e=3 时，S_3 是到四元域的迹，其零核有 16 个元素。",
+      "quantifiers": "对每个非负整数 j 定义一个多项式，求和变量 i 取 0≤i<j。Target 在调用时分别取 j=e、3、2。",
+      "scope_and_credit": "原文的 S_k 与 S_0 定义见第 2 节开头。He 在第 1 节采用同一定义，并在定理 4 的证明中使用 A=S_3、D=S_2。https://arxiv.org/pdf/2606.01037v1#page=3 https://zenodo.org/records/24669699/files/Trace%20fibers%20and%20exact%20permutation%20criteria%20for%20exponent%20families.pdf#page=2 https://zenodo.org/records/24669699/files/Trace%20fibers%20and%20exact%20permutation%20criteria%20for%20exponent%20families.pdf#page=8",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "在零迹输入上第一项为零。e=3 时 S_e=S_3，但外层幂只先作用于右因子，第一项为 S_3^5。",
+      "clause": "trace-term",
+      "conclusion": "对这一项做输出的 4² 次幂后，在 K 上变成 tA(x)，其中 t=S_e(x)，A=S_3；因为 A(x)^(4^e)=A(x) 且 t¹⁶=t。",
+      "definitions": "第一项是 S_e 乘上 S_3 的 4^(e−2) 次幂。Lean 中幂先于外部乘法，迹因子 S_e 保持一次。",
+      "dependencies": "多项式幂和乘法的结合顺序，以及四次 Frobenius 固定迹值并满足总迭代周期 e。",
+      "hypotheses": "域阶 4^e 保证 S_e(x) 落在四元子域，因而任意四次 Frobenius 迭代固定该因子。",
+      "nonvacuity": "e=3、x=1 时 t=A(1)=1，第一项为一，第二项为零。",
+      "quantifiers": "对每个合格 K、e 和输入 x 求值，第一项使用同一个 e 构造 S_e 与 4^(e−2)。",
+      "scope_and_credit": "命题 3.6 的第一项和中英公式一致。经输出自同构后为 He 式 (17) 的 tA 分量。https://arxiv.org/pdf/2606.01037v1#page=8 https://zenodo.org/records/24669699/files/Trace%20fibers%20and%20exact%20permutation%20criteria%20for%20exponent%20families.pdf#page=8",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "x=0 时两个因子都为零。x∈F₄ 时 D(x)=0。D(x)=0 的根恰为四元子域。",
+      "clause": "product-term",
+      "conclusion": "该项与第一项相加后取输出的 4² 次幂，得到 F(x)=(t+D(x))A(x)。在 t=0 时 F(x)=C(x)。",
+      "definitions": "乘积的括号包住 S_2S_3。He 令 D=S_2、A=S_3、C=DA，因此此项正是 C(x)^(4^(e−2))。",
+      "dependencies": "Frobenius 保持加法、乘法，x^(4^e)=x。输出 Frobenius 为自同构，因此精确保留碰撞与双射性。",
+      "hypotheses": "e>2 使 e−2 为正。域阶确保对这一项再取 4² 次幂会得到 C(x) 本身。",
+      "nonvacuity": "e=7 的两个零迹证书输入 C 值同为 15050，第二项的直接求值同为 1649，均按附录的二元域编码。",
+      "quantifiers": "对每个合格 K、e 和输入 x，先以该 x 计算 S_2(x) 与 S_3(x)，再对整个乘积取指定幂。",
+      "scope_and_credit": "原文第二项保留乘积括号。He 在式 (17) 使用 C，并用附录 B.2 核对零迹碰撞。https://arxiv.org/pdf/2606.01037v1#page=8 https://zenodo.org/records/24669699/files/Trace%20fibers%20and%20exact%20permutation%20criteria%20for%20exponent%20families.pdf#page=8 https://zenodo.org/records/24669699/files/Trace%20fibers%20and%20exact%20permutation%20criteria%20for%20exponent%20families.pdf#page=13",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "e=2 在 He 定理范围内且失败。目标内 e=3、偶数次数及三的倍数有显式来源的碰撞。剩下的 7、11 用有限证书，所有剩余 e≥13 用曲线点给碰撞。",
+      "clause": "permutation-iff",
+      "conclusion": "若求值为双射，则 e=5。若 e=5，则求值为双射。后者由命题 3.6 及 He 的独立复核给出，前者由 He 的完整次数排除给出。",
+      "definitions": "Polynomial.eval 把 X 代为 K 元素。Function.Bijective 由单射和满射组成，等同于原文的 PP。有限集的自映射单射与满射等价，一个不同输入对的相同输出即可否定双射。",
+      "dependencies": "原文第 1 节的置换定义、五次正例、He 定理 4 的必要性证明及域同构保持双射。",
+      "hypotheses": "两个方向都在同一 K、e、域阶下解释，且保持所列指数族。e=5 位于允许域内。",
+      "nonvacuity": "e=5 时 S_3 可逆且 65 次幂为置换。e=3 时非零迹零元与零得到相同的零值，两个方向分别对应实际的正例和排除情形。",
+      "quantifiers": "对任意满足前件的 K 和 e，所讨论的映射定义在整个 K 上。双射的单射部分量化所有输入对，满射部分要求每个输出都由某个 K 内输入取得。",
+      "scope_and_credit": "原文命题 3.6 的置换结论限于五次。He 定理 4 才支持全体有效次数的双向结论。团队的 displayed_bijective_iff 属于第 6.2 题。https://arxiv.org/pdf/2606.01037v1#page=8 https://arxiv.org/pdf/2606.01037v1#page=17 https://zenodo.org/records/24669699/files/Trace%20fibers%20and%20exact%20permutation%20criteria%20for%20exponent%20families.pdf#page=8",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a727f12c2bd65a2a226ec0eebe05c42ab375f226fdaa6cfcf4d41554011b5824",
+  "repository": "lean4human/L4H-20261215-043458-924C-FernandoKousikExponentFamilyPermutesOnlyInDegreeFive",
+  "reviewer_operation": "site-review-oI4uiV1UpdZi6Lj0_TwLU0drHTHySwXwNAvr1LTTBLM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "永久题号为 L4H-20261215-043458-924C-FernandoKousikExponentFamilyPermutesOnlyInDegreeFive，内部编号为 6b20c372de896e54160f924c。admin-current.json 的登记修订和发布修订以及 review-context.json 的审核修订均为 1。该审核坐标记录 awaiting_review，README 和目标 URL 均指向来源提交 109d0bc8a834d2641f7f0099205547f0ee26625f，且登记仓库与坐标仓库一致。Target.lean 的 UTF-8 字节与管理端 leanStatement 完全一致，包含文件末尾换行，实算 SHA-256 为 0abffeb66bda4d6bd6e33601cec9240a5825f181a454002338d0ce4d037ce4af，与坐标一致。README 第 1 行去除标题标记后及其第 5–9、13、17 行逐字对应管理端标题、陈述、出处、假设及其英文翻译。\n\n固定原文 PDF 共 21 页，SHA-256 为 15b0306d11181b8a22f2a2289d28c77f561aebdb7b708ceaf6bbaa001b7f3bfd。核对其第 1、3、8、17 页与 paper.txt 对应页的取文，空白归一后吻合。首页的作者、arXiv 版本和日期分别为 Neranga Fernando、Bhitali Kousik、2606.01037v1 和 2026 年 5 月 31 日。原题的两句都在印刷及 PDF 第 8 页，紧随命题 3.6。第 1 页给 PP 的自双射定义及 g_{n,q} 的式 (1.1)，第 3 页给 S_k、S_0 及迹的定义。原题询问命题 3.6 的五次例是否孤立，若有复现则求次数条件，所以完整回答需要覆盖原题承接的全部整数 e>2。https://arxiv.org/pdf/2606.01037v1#page=1 https://arxiv.org/pdf/2606.01037v1#page=3 https://arxiv.org/pdf/2606.01037v1#page=8\n\n中英登记的 q=4、e>2、域阶 4^e、n=1+3·4^(e−2)+4^(e+1)、S_j 的上下界及 S_0=0 一致。两种语言的陈列公式逐字相同，第一项只对 S_3 取幂，第二项对整个 S_2S_3 取幂。两种语言都对每个合格域及次数断言 K 到自身的求值双射当且仅当 e=5。Lean 用任意 Field、Fintype 和基数等式表达原题的有限域，并用 e≥3、j≥0 的自然数表示原文整数区间。有限域同构保持这些以 0 和 1 生成的多项式的求值，故在标准 F_{4^e} 上的分类覆盖任意合格 K，有限型也可运输到基数相同的 Fin 类型。\n\n固定后续 PDF 共 14 页，SHA-256 为 4cac179bb62f0eb8c15983ac50ccee2c9f5ce9bd26d0f0753d0a4e557c066c69。核对其第 1、2、8、9、12、13 页与 he-paper.txt 对应页的取文，空白归一后吻合。首页确认 Zixuan He 和 Trace fibers and exact permutation criteria for exponent families。登记的版本、日期和 DOI 作为所供快照的出版元数据记录。第 6 节定理 4 位于印刷及 PDF 第 8 页，证明延续至第 9 页。附录 B.2 始于第 12 页，第 3.7 题所需的两条碰撞证书都在第 13 页。定理 4 的全称域是整数 e≥2、q=4 和 n=1+3·4^(e−2)+4^(e+1)，结论为定义的 g_{n,4} 在 F_{4^e} 上置换当且仅当 e=5。限制到 e>2 即目标范围。https://zenodo.org/records/24669699/files/Trace%20fibers%20and%20exact%20permutation%20criteria%20for%20exponent%20families.pdf#page=1 https://zenodo.org/records/24669699/files/Trace%20fibers%20and%20exact%20permutation%20criteria%20for%20exponent%20families.pdf#page=8 https://zenodo.org/records/24669699/files/Trace%20fibers%20and%20exact%20permutation%20criteria%20for%20exponent%20families.pdf#page=9 https://zenodo.org/records/24669699/files/Trace%20fibers%20and%20exact%20permutation%20criteria%20for%20exponent%20families.pdf#page=13\n\n等同于定义指数的求值。任取 x∈F_{4^e}，在代数闭包中令 u⁴+u=x，式 (1.1) 将 g_{n,4}(x) 写为四个根的幂和。逐次升四次方得 u^(4^j)=u+S_j(x)。所以 n 的三位贡献给出 u(u+B)³(u+E)，其中 B=S_{e−2}(x)，E=S_{e+1}(x)。通过五次的根幂和中仅三次项有贡献，值为 1，故 g=B(B+E)。将 B+E 写成 S_3(x)^(4^(e−2))，再由 B=S_e(x)+S_2(x)^(4^(e−2)) 得 README 和 Target 的两项。设 t=S_e(x) 为四元迹，D(x)=x+x⁴，A(x)=x+x⁴+x¹⁶，C(x)=D(x)A(x)。把所得输出升到 4² 次方得 F(x)=(t+D(x))A(x)，理由是 t¹⁶=t 且 K 上总共 e 次四次 Frobenius 是恒等。输出变化为自同构，保留全部碰撞和双射。零迹输入上 F(x)=C(x)。https://arxiv.org/pdf/2606.01037v1#page=1 https://arxiv.org/pdf/2606.01037v1#page=8 https://zenodo.org/records/24669699/files/Trace%20fibers%20and%20exact%20permutation%20criteria%20for%20exponent%20families.pdf#page=2 https://zenodo.org/records/24669699/files/Trace%20fibers%20and%20exact%20permutation%20criteria%20for%20exponent%20families.pdf#page=8\n\n正例与直接排除。e=5 时 n=4289，乘积式变成 A(x)^65。A 为四元线性。A(x)=0 蕴含 A(x)^4+A(x)=x^64+x=0，故 x∈F_{4^3}∩F_{4^5}=F₄，此时 A(x)=x。A 因而可逆，且 gcd(65,4⁵−1)=gcd(65,1023)=1，65 次幂在乘法群上置换并固定零。对偶数 e，四元子域上的 t 和 D 都为零，零与一碰撞，包含定理的额外端点 e=2。若 3∣e，F_{4^3} 是子域，A 在该子域是到 F₄ 的迹。该迹在 1 上为 1，故零核维数为二，任意非零核元与零碰撞。原题的最小次数 e=3 由此排除。https://arxiv.org/pdf/2606.01037v1#page=8 https://zenodo.org/records/24669699/files/Trace%20fibers%20and%20exact%20permutation%20criteria%20for%20exponent%20families.pdf#page=8\n\n曲线排除。令 a=D(u)、b=D(v)、H=1+a³，故 b 与 b+a 都是零迹输入。加性展开给出 C(b+a)+C(b)=D(a)A(a)+D(a)b¹⁶+a¹⁶D(b)。在 a≠0 时除以 a 得 G(u,v)=Hb¹⁶+a¹⁵(b+b⁴)+HA(a)，与式 (18) 一致。G=0 给出不同输入的碰撞。PDF 第 8 页的 k 是二元域的代数闭包。一般点上令 Z=b/a、R₀=Z⁴+Z，用 A(a)=aH+a¹⁶ 将 G 除以 Ha¹⁶，得到 R₀⁴+R₀/H=1+H/a¹⁵，再接 Z⁴+Z=R₀ 及 v⁴+v=aZ。首式展开为 Z¹⁶+(Z+a³Z⁴)/H，符合式 (19)–(21)。在 u=0，a 有单零点，H 是单位，首式右端极点阶为 15，故 R₀ 的基底赋值是 −15/4，迫使第一层次数与分歧指数为 4。归一化后 R₀ 的赋值为 −15，第二层同样由 −15/4 迫使次数为 4。第三层取 a=a₀、a₀∈F₄× 的单零点 H=0，此处 a 为单位。首式系数 1/H 有极点，故四个根中至少一个赋值负。右端为单位迫使该根满足 4v(R₀)=v(R₀)−1，基底赋值为 −1/3。第一层在此处分歧指数为 3，R₀ 的归一化赋值为 −1。第二层分歧指数为 4，Z 的归一化赋值为 −1。此处 aZ 极点阶为 1，第三层也由分母 4 迫使次数为 4。塔由 v 生成，所以 G 在 k(u) 上凭其 v 次数 64 不可约。v 的最高项系数 H 与一次项系数 a¹⁵ 互素，Gauss 引理给出绝对不可约。总次数至多 76，故光滑射影正规化的亏格至多 2775。Hasse–Weil 下界为 4^e+1−5550·2^e。去掉无穷远线及 a=0 的四条直线上方至多 380 个点。e=13 时下界为 21643265，随后递增，故 e≥13 有剩余的仿射有理点，提供 a≠0 的零迹碰撞。https://zenodo.org/records/24669699/files/Trace%20fibers%20and%20exact%20permutation%20criteria%20for%20exponent%20families.pdf#page=8 https://zenodo.org/records/24669699/files/Trace%20fibers%20and%20exact%20permutation%20criteria%20for%20exponent%20families.pdf#page=9\n\n有限证书。偶数及三的倍数排除后，2≤e<13 中恰余 5、7、11。在 F₂[T] 中按附录 B 的位编码独立复算，e=7 的 T¹⁴+T⁵+1 编码 16417，e=11 的 T²²+T+1 编码 4194307。各模多项式与 T^(2^i)−T 的多项式 gcd 在 1≤i≤e 中均为 1，且 T^(2^(2e)) 的模余式为 T，故二者均不可约。e=7 的 7392 与 13753 互异，四次迭代的迹均为零，C 值同为 15050，冻结式直接求值同为 1649。e=11 的 467274 与 444271 互异，迹均为零，C 值同为 642473，冻结式直接求值同为 1333523。这覆盖了所有剩余排除次数，并由同阶域同构传递到目标的所有模型。https://zenodo.org/records/24669699/files/Trace%20fibers%20and%20exact%20permutation%20criteria%20for%20exponent%20families.pdf#page=12 https://zenodo.org/records/24669699/files/Trace%20fibers%20and%20exact%20permutation%20criteria%20for%20exponent%20families.pdf#page=13\n\n角色与归功。原题条目用 origin 保存 Fernando 与 Kousik 为提出者及 2026 年，指向第 3.7 题的两句。登记的 priorCredit 将命题 3.6 的正向结论归给他们，并将完整分类归给 He。He 的导言另外注明 Fernando、Hou 和 Lappano 的早期表格记录。已保存的 written-proof 角色仅赋予 He 的定理 4。五次例、早期表格、两条有限碰撞证书的各自作用域均为明确实例。固定 upstream.lean 中 QuarticTraceDegreeThree.displayedPolynomial 对应原文第 17 页第 6.2 题的三项 S_{e−1}S_e+S_2^(4^(e−2))S_{e−1}+S_e²，定理的右侧为 e=3。两份登记引文的证明范围与这一独立结论没有交叉归功。https://arxiv.org/pdf/2606.01037v1#page=8 https://arxiv.org/pdf/2606.01037v1#page=17 https://zenodo.org/records/24669699/files/Trace%20fibers%20and%20exact%20permutation%20criteria%20for%20exponent%20families.pdf#page=1 https://zenodo.org/records/24669699/files/Trace%20fibers%20and%20exact%20permutation%20criteria%20for%20exponent%20families.pdf#page=8\n\n书目勘误。固定 v1 首页及 He 的文献 [1] 使用题名 A further study of polynomial g_{n,q} over finite fields。README 第 13 行及管理端 source、英文 citation、预览和相应中译使用 A further study of a family of polynomials over finite fields 及其意译。作者、版本标识、日期、页码和题号均定位同一来源，故该差异限于书目题名展示，审核仍通过。可将上述题名副本统一为首页题名，中译可写作《有限域上多项式 g_{n,q} 的进一步研究》。本审核记录使用给定快照及其固定附件，出版元数据的网络侧状态未纳入结论。https://arxiv.org/pdf/2606.01037v1#page=1 https://zenodo.org/records/24669699/files/Trace%20fibers%20and%20exact%20permutation%20criteria%20for%20exponent%20families.pdf#page=13",
+  "source_digest": "95348476b0d84fa78f4451d1a0aef04301ea4006cf144bc52120ab59d14435c3",
+  "target_id": "proposition"
+}
