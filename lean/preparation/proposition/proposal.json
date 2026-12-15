@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $q=4$",
+      "id": "base-four",
+      "lean_fragment": "Fintype.card K = 4 ^ e",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $e>2$ be an integer.",
+      "id": "degree-range",
+      "lean_fragment": "(e : ℕ),\n    2 < e →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $K$ be any field of order $4^e$.",
+      "id": "finite-field",
+      "lean_fragment": "∀ (K : Type) [Field K] [Fintype K] (e : ℕ),\n    2 < e → Fintype.card K = 4 ^ e →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$n=1+3\\cdot 4^{e-2}+4^{e+1}$",
+      "id": "exponent-family",
+      "lean_fragment": "noncomputable def fernandoKousikQuestion37 (K : Type) [Field K] (e : ℕ) : Polynomial K :=\n  fernandoKousikQuarticSum K e * fernandoKousikQuarticSum K 3 ^ (4 ^ (e - 2)) +\n    (fernandoKousikQuarticSum K 2 * fernandoKousikQuarticSum K 3) ^ (4 ^ (e - 2))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$S_j(X)=\\sum_{i=0}^{j-1}X^{4^i}$ for each integer $j\\ge 0$, with $S_0(X)=0$.",
+      "id": "quartic-sum",
+      "lean_fragment": "noncomputable def fernandoKousikQuarticSum (K : Type) [Field K] (j : ℕ) : Polynomial K :=\n  ∑ i ∈ Finset.range j, (Polynomial.X : Polynomial K) ^ (4 ^ i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "S_e(X) S_3(X)^{4^{e-2}}",
+      "id": "trace-term",
+      "lean_fragment": "fernandoKousikQuarticSum K e * fernandoKousikQuarticSum K 3 ^ (4 ^ (e - 2))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\bigl(S_2(X)S_3(X)\\bigr)^{4^{e-2}}",
+      "id": "product-term",
+      "lean_fragment": "(fernandoKousikQuarticSum K 2 * fernandoKousikQuarticSum K 3) ^ (4 ^ (e - 2))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "is a bijection from the field to itself if and only if $e=5$. In particular, the degree-five example is sporadic within this family.",
+      "id": "permutation-iff",
+      "lean_fragment": "(Function.Bijective (fernandoKousikQuestion37 K e).eval ↔ e = 5)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-109d0bc8a834d2641f7f0099205547f0ee26625f",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition makes the degree range and the field size explicit and states that the polynomial permutes the field exactly in degree five.",
+      "credit": "Fernando, Hou and Lappano had tabulated the degree-five example. Neranga Fernando and Bhitali Kousik proved that case and asked Question 3.7. Zixuan He settled the full degree classification in Theorem 4.",
+      "motivation": "Fernando and Kousik ask whether the degree-five permutation from their paper recurs as the exponent varies with the extension degree.",
+      "statement": "For every such field and degree, prove that evaluation of the polynomial\n\n$$g_{n,4}(X) = S_e(X) S_3(X)^{4^{e-2}} + \\bigl(S_2(X)S_3(X)\\bigr)^{4^{e-2}}.$$\n\nis a bijection from the field to itself if and only if $e=5$. In particular, the degree-five example is sporadic within this family.",
+      "title": "Fernando–Kousik Question 3.7 on the permutation family containing exponent 4289"
+    },
+    "zh": {
+      "contribution": "冻结命题明确给出扩张次数的范围及域的大小，并断言所列多项式恰在五次扩张上给出置换。",
+      "credit": "Fernando、Hou 和 Lappano 曾将五次扩张的实例列入表中。Neranga Fernando 与 Bhitali Kousik 证明该例并提出问题 3.7。Zixuan He 在定理 4 中给出了全部次数的分类。",
+      "motivation": "Fernando 与 Kousik 问，指数随扩张次数变化时，论文中的五次扩张置换是否还会出现。",
+      "statement": "证明对每个符合假设的有限域和次数，多项式\n\n$$g_{n,4}(X) = S_e(X) S_3(X)^{4^{e-2}} + \\bigl(S_2(X)S_3(X)\\bigr)^{4^{e-2}}.$$\n\n在该域上的求值是从该域到自身的双射，当且仅当 $e=5$。因此，五次扩张中的例子是这一族的孤例。",
+      "title": "Fernando–Kousik 问题 3.7 关于含指数 4289 的多项式族的置换分类"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-043458-924C-FernandoKousikExponentFamilyPermutesOnlyInDegreeFive",
+  "review_scope": {
+    "boundary_cases": "e=0、1、2 时 2<e 的前件为假，e=3 是最小有效次数。j=0 给空和，j=1 给 X。e=5 时 n=4289 并给出正例。偶数次数与三的倍数仍属于原题量词范围，分别由碰撞排除。He 额外排除了 e=2。",
+    "correspondence": {
+      "conclusion": "在每个合格的 K 和 e 上，所列多项式的求值为 K 到 K 的双射当且仅当 e=5。充分方向重现命题 3.6，必要方向回答原题的孤例分支。",
+      "correspondence": "README 第 5–9 行、第 17 行与管理记录的英文字段逐字一致。中英数学公式一致。Target 第 5–6 行给 S_j，第 8–10 行给两项多项式，第 12–15 行给出域、次数、基数与双向判据。",
+      "definitions": "q 固定为 4，e 为扩张次数，n=1+3·4^(e−2)+4^(e+1) 由 e 决定。S_j(X) 是 i 从 0 到 j−1 的 X^(4^i) 之和，S_0=0。g_{n,4} 在该有限域上的求值由冻结题面所列两项给定。PP 依原文第 1 节指在指定域上诱导自双射。",
+      "hypotheses": "对每个整数 e>2，K 为任意一个有 4^e 个元素的域。域阶决定特征为二、四元子域及扩张次数。全称量词涵盖全部 e≥3，奇偶性和被三整除仅用于随后证明。",
+      "reviewer": "site-review-oI4uiV1UpdZi6Lj0_TwLU0drHTHySwXwNAvr1LTTBLM",
+      "scope": "固定题号覆盖第 3.7 题在命题 3.6 的全部范围。He 第 6 节定理 4 覆盖 e≥2，限制到 e>2 后正好支持冻结结论。团队的固定 Lean 定理对应第 6.2 题的另一多项式。https://arxiv.org/pdf/2606.01037v1#page=8 https://arxiv.org/pdf/2606.01037v1#page=17 https://zenodo.org/records/24669699/files/Trace%20fibers%20and%20exact%20permutation%20criteria%20for%20exponent%20families.pdf#page=8",
+      "source_statement": "固定 arXiv:2606.01037v1 第 8 页的连续两句为 “Question 3.7. Is Proposition 3.6 a sporadic case? If it is not, find conditions on e for which the polynomial g_{n,q} is a PP of F_{4^e}.” 此处整理了换行和数学下标。题号紧随给出同一族参数、求值公式及五次正例的命题 3.6。https://arxiv.org/pdf/2606.01037v1#page=8"
+    },
+    "dependencies": "冻结声明依赖 Mathlib 的 Polynomial、有限求和、域、有限类型基数和 Function.Bijective。书面支持依赖有穷域的 Frobenius 与迹、函数域赋值和几何不可约性、曲线正规化及 Hasse–Weil 界，以及两个可复算的二元域证书。",
+    "domains": "e、j 以及各多项式幂指数由 ℕ 表示。e≥3 与原题允许的整数一一对应。K 由 Field 和 Fintype 描述，且基数等于 4^e。多项式与求值分别在 Polynomial K 与 K 解释。",
+    "nonvacuity": "对每个 e≥3 都有四元域的 e 次扩张。e=5 时四次 Frobenius 和 S_3 可逆，且 gcd(65,1023)=1，故存在正例。e=3 时四元三次扩张的迹零核内任一非零元素与零碰撞。",
+    "preparer": "site-publication-109d0bc8a834d2641f7f0099205547f0ee26625f",
+    "reviewer": "site-review-oI4uiV1UpdZi6Lj0_TwLU0drHTHySwXwNAvr1LTTBLM",
+    "source_sha256": "95348476b0d84fa78f4451d1a0aef04301ea4006cf144bc52120ab59d14435c3",
+    "target_digest": "0abffeb66bda4d6bd6e33601cec9240a5825f181a454002338d0ce4d037ce4af"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Neranga Fernando",
+      "Bhitali Kousik"
+    ],
+    "locator": "Question 3.7, printed and PDF page 8, both sentences immediately following Proposition 3.6",
+    "path": "README.md",
+    "prior_credit": "Fernando and Kousik posed the question and proved the degree-five case in Proposition 3.6. Zixuan He proved the full classification in Theorem 4, including isolation of the degree-five case.",
+    "revision": "109d0bc8a834d2641f7f0099205547f0ee26625f",
+    "sha256": "95348476b0d84fa78f4451d1a0aef04301ea4006cf144bc52120ab59d14435c3"
+  },
+  "source_digest": "95348476b0d84fa78f4451d1a0aef04301ea4006cf144bc52120ab59d14435c3",
+  "sources": {
+    "README.md": {
+      "sha256": "95348476b0d84fa78f4451d1a0aef04301ea4006cf144bc52120ab59d14435c3"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\nnoncomputable def fernandoKousikQuarticSum (K : Type) [Field K] (j : ℕ) : Polynomial K :=\n  ∑ i ∈ Finset.range j, (Polynomial.X : Polynomial K) ^ (4 ^ i)\n\nnoncomputable def fernandoKousikQuestion37 (K : Type) [Field K] (e : ℕ) : Polynomial K :=\n  fernandoKousikQuarticSum K e * fernandoKousikQuarticSum K 3 ^ (4 ^ (e - 2)) +\n    (fernandoKousikQuarticSum K 2 * fernandoKousikQuarticSum K 3) ^ (4 ^ (e - 2))\n\ndef wishpool_target_prop : Prop :=\n  ∀ (K : Type) [Field K] [Fintype K] (e : ℕ),\n    2 < e → Fintype.card K = 4 ^ e →\n      (Function.Bijective (fernandoKousikQuestion37 K e).eval ↔ e = 5)\n",
+    "state": "preparing",
+    "target_digest": "0abffeb66bda4d6bd6e33601cec9240a5825f181a454002338d0ce4d037ce4af"
+  },
+  "target_id": "proposition"
+}
